@@ -36,7 +36,7 @@ Engineered with an Apple-inspired **liquid glassmorphism** dark aesthetic, it re
 - 🔒 **100% Client-Side & Private**: Your images never touch a server or cloud bucket. Everything stays strictly inside your device's memory.
 - ⚡ **Instant Processing**: Encodes images in parallel using browser hardware acceleration and Canvas APIs.
 - 💰 **Zero Server Costs**: Completely static architecture. Host for free on **Cloudflare Pages**, **GitHub Pages**, or run fully offline.
-- 🗂️ **Batch Queuing**: Drag & drop dozens of images at once. Manage queue items individually with instant removals.
+- 🗂️ **Batch Queuing**: Paste images from the clipboard or drag & drop dozens of images at once. Manage queue items individually with instant removals.
 - 🎛️ **Precision Control**:
   - Quality slider from 10% to 100%.
   - Pixel-perfect **Lossless mode** toggle.

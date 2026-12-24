@@ -170,6 +170,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    document.addEventListener('paste', (e) => {
+        const items = Array.from(e.clipboardData?.items || []);
+        const images = items
+            .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
+            .map(item => item.getAsFile())
+            .filter(Boolean);
+
+        if (images.length === 0) return;
+
+        e.preventDefault();
+        const pastedFiles = images.map((image, index) => {
+            if (image.name) return image;
+
+            const extension = image.type.split('/')[1]?.replace('jpeg', 'jpg') || 'png';
+            const name = `pasted-image-${Date.now()}-${index + 1}.${extension}`;
+            return new File([image], name, { type: image.type, lastModified: image.lastModified });
+        });
+        handleFiles(pastedFiles);
+    });
+
     // Drag & Drop
     ['dragenter', 'dragover'].forEach(eventName => {
         dropzone.addEventListener(eventName, (e) => {
